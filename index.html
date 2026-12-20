@@ -8,18 +8,34 @@
 </head>
 <body>
     <div class="stage">
-        <div class="drawer" id="picture-drawer"><p>a note for you</p></div>
-        <div class="drawer" id="letter-drawer"><p>a drawing</p></div>
-        <div class="drawer" id="puzzle-drawer"><p>a special place</p></div>
-        <div class="drawer" id="roblox-drawer"><p>a list</p></div>
-        <div class="drawer" id="song-drawer"><p>our song</p></div>
+        <div class="drawer" id="picture-drawer">
+            <img class="polaroid" src="southpark.jpg" alt="us">
+        </div>
+        <div class="drawer" id="roblox-drawer">
+            <img src="roblox.png" alt="roblox">
+        </div>
+        <div class="drawer" id="song-drawer">
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7l5BTHQXkTQxZjc9HyoN3h?utm_source=generator&theme=0&si=555fe55ca6864efb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe> </div>
+        <div class="drawer" id="letter-drawer">
+            <article class="letter">
+                <p class="greeting">Hola mi Miumeysss,</p>
+                <p>te hice otro sitio web jejeje, esta vez mas navideño y para un programa de hack club, la tarea era hacer este escritorio pensado en una persona que querias y pense en ti!!</p>
+                <p class="closing">Tqm mi Miumeys, que tengas bonitas fiestaas!!!1</p>
+            </article>
+        </div>
+        <div class="drawer" id="puzzle-drawer">
+            <img class="piece" id="topleft" src="topleft.png" alt="" draggable="false">
+            <img class="piece" id="topright" src="topright.png" alt="" draggable="false">
+            <img class="piece" id="bottomleft" src="bottomleft.png" alt="" draggable="false">
+            <img class="piece" id="bottomright" src="bottomright.png" alt="" draggable="false">
+        </div>
 
         <div class="desk">
             <div class="object" id="picture"></div>
-            <div class="object" id="letter"></div>
-            <div class="object" id="puzzle"></div>
             <div class="object" id="roblox"></div>
             <div class="object" id="song"></div>
+            <div class="object" id="letter"></div>
+            <div class="object" id="puzzle"></div>
             <div class="magnifying-glass"></div>
         </div>
     </div>

@@ -3,6 +3,7 @@
 const glass = document.querySelector(".magnifying-glass");
 const picture = document.querySelector("#picture")
 const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 // 2. remember where the glass is (x and y)
 
@@ -34,15 +35,62 @@ document.onkeydown = function (event) {
     glass.style.top = y - 10 + "px";
     console.log(x, y);
 
+    stage.className = "stage";
     // e. check: is the glass on the website object?
     for (const candy of candies) {
     if (x === candy.offsetLeft && y === candy.offsetTop) {
         candy.classList.add("big");
+        stage.classList.add("open-" + candy.id);
     } else {
         candy.classList.remove("big");
     }
 }
 };
+
+const puzzleDrawer = document.querySelector("#puzzle-drawer");
+const pieces = puzzleDrawer.querySelectorAll(".piece");
+
+let held = null;     // the piece being dragged right now
+let grabX = 0;       // where inside the piece it was grabbed
+let grabY = 0;
+
+function release() {
+    if (held) held.classList.remove("held");
+    held = null;
+}
+
+for (const piece of pieces) {
+
+    piece.addEventListener("pointerdown", function (event) {
+        const box = piece.getBoundingClientRect();
+        const k = box.width / piece.offsetWidth;
+        held = piece;
+        grabX = (event.clientX - box.left) / k;
+        grabY = (event.clientY - box.top) / k;
+        piece.setPointerCapture(event.pointerId);
+
+        piece.classList.add("held");
+    });
+
+
+    piece.addEventListener("pointermove", function (event) {
+        if (held !== piece) return;
+        const drawerBox = puzzleDrawer.getBoundingClientRect();
+        const k = drawerBox.width / puzzleDrawer.offsetWidth;
+        let left = (event.clientX - drawerBox.left) / k - grabX;
+        let top = (event.clientY - drawerBox.top) / k - grabY;
+
+        left = Math.max(0, Math.min(left, puzzleDrawer.clientWidth - piece.offsetWidth));
+        top = Math.max(0, Math.min(top, puzzleDrawer.clientHeight - piece.offsetHeight));
+
+        piece.style.left = left + "px";
+        piece.style.top = top + "px";
+    });
+
+    piece.addEventListener("pointerup", release);
+    
+    piece.addEventListener("pointercancel", release);
+}
 
 //pictrue 30 180
 //letter 170 370
