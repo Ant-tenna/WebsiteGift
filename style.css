@@ -243,6 +243,14 @@ body {
     color: #9c2a2a;
 }
 
+.letter::before {
+    content: "";
+    display: block;
+    height: 6px;
+    margin: -14px -20px 10px;
+    background: repeating-linear-gradient(135deg, #b83232 0 10px, #fbf4e6 10px 20px);
+}
+
 #song-drawer iframe {
     display: block;
     width: 100%;

@@ -41,6 +41,7 @@ document.onkeydown = function (event) {
     if (x === candy.offsetLeft && y === candy.offsetTop) {
         candy.classList.add("big");
         stage.classList.add("open-" + candy.id);
+        new Audio("sound.mp3").play();
     } else {
         candy.classList.remove("big");
     }
@@ -88,7 +89,7 @@ for (const piece of pieces) {
     });
 
     piece.addEventListener("pointerup", release);
-    
+
     piece.addEventListener("pointercancel", release);
 }
 
